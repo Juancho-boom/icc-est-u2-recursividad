@@ -2,6 +2,48 @@ public class App {
     public static void main(String[] args) throws Exception {
         runEjemplo1();
         runEjemplo2();
+        runEjemplo3();
+        runEjemplo4();
+    }
+
+    /**
+     * Meotod para validar un texto palindromo
+     */
+    private static void runEjemplo4() {
+        String text = "radar";
+        boolean res = isPalidromo(text,0, text.length()-1);
+        System.out.println("El texto es el palidomo " + (res ? "Si" : "No"));
+    }
+
+    private static boolean isPalidromo(String text, int inicio, int fin) {
+        if (inicio >= fin ) {
+            return false;
+        }else if (text.charAt(inicio) != text.charAt(fin)) {
+            return false;
+        }else {
+            return isPalidromo(text, inicio +1, fin -1);
+        }
+    }
+
+    /**
+     * Maximo de un arreglo
+     * 
+     */
+    private static void runEjemplo3() {
+        int[] arr = new int[]{10,9,5,6,3,11,22,4};
+        int indice = 0;
+        int max = maximo(arr, indice);
+        System.out.println("El numero maximo del arreglo es " + max);
+    }
+
+    private static int maximo(int[] arr, int indice) {
+        if (arr == null || arr.length == 0) {
+            throw new IllegalAccessError("Arreglo no debe estar vacio");
+        }
+        if (indice == arr.length-1) 
+            return arr[indice];
+        int maxRestante = maximo(arr, indice+1);
+        return Math.max(arr[indice], maxRestante);
     }
 
     /**
@@ -13,7 +55,7 @@ public class App {
      */
 
     private static void runEjemplo2() {
-       int num = 99999951;
+        int num = 7351;
         int res = contarDigitos(num);
         
         System.out.println("La cantidad de digitos es " +num + " es "+ res);
