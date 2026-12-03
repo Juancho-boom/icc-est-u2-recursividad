@@ -17,7 +17,7 @@ public class App {
 
     private static boolean isPalidromo(String text, int inicio, int fin) {
         if (inicio >= fin ) {
-            return false;
+            return true;
         }else if (text.charAt(inicio) != text.charAt(fin)) {
             return false;
         }else {
